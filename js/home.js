@@ -1,5 +1,6 @@
 import { sb } from './supabase.js';
 import { $, esc, rupiah, durasi, waLink } from './utils.js';
+import { initArtistLogin } from './artist-login.js';
 
 async function loadSettings() {
   const { data } = await sb.from('settings').select('business_name, wa_number, instagram').eq('id', 1).single();
@@ -47,3 +48,4 @@ async function loadGallery() {
 loadSettings();
 loadServices();
 loadGallery();
+initArtistLogin();

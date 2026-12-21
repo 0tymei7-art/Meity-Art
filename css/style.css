@@ -131,7 +131,11 @@ section { padding: 56px 0; }
 .gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
 
 /* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--line); padding: 32px 0; margin-top: 40px; }
+.site-footer { border-top: 1px solid var(--line); padding: 32px 0 16px; margin-top: 40px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 8px; border-top: 1px solid var(--line); }
+.link-btn { background: none; border: none; padding: 0 4px; min-height: 44px; font: 14px var(--font-body); color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn:hover { color: var(--cherry); }
+.login-error { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBE0E7; color: var(--cherry-dark); font-size: 14px; }
 
 /* ---------- Booking wizard ---------- */
 .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; flex-wrap: wrap; }

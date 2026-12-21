@@ -14,11 +14,11 @@ const NAV = [
 /** Pastikan user login & terdaftar sebagai admin, lalu render navigasi. */
 export async function requireAdmin() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.replace('login.html'); return new Promise(() => {}); }
+  if (!session) { location.replace('../index.html?login=1'); return new Promise(() => {}); }
   const { data: adminRow } = await sb.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
   if (!adminRow) {
     await sb.auth.signOut();
-    location.replace('login.html?denied=1');
+    location.replace('../index.html?login=denied');
     return new Promise(() => {});
   }
   renderNav();
@@ -36,7 +36,7 @@ function renderNav() {
       </a>`).join('')}
     <a class="nav-link" href="../index.html" target="_blank" rel="noopener">Lihat web ↗</a>
     <button class="btn btn-outline btn-sm" type="button" id="logout">Keluar</button>`;
-  $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); location.replace('login.html'); });
+  $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); location.replace('../index.html'); });
   refreshPendingBadge();
 }
 

@@ -4,6 +4,8 @@
 -- 2. Jalankan file ini di SQL Editor
 -- =====================================================================
 
+create extension if not exists pg_cron;
+
 select cron.schedule(
   'meity-expire-pending',
   '*/30 * * * *',               -- tiap 30 menit
